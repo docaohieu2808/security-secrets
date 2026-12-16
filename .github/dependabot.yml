@@ -1,11 +1,17 @@
-# The Dockerfile in trivy/fixtures/image is a deliberately vulnerable fixture and is not watched on purpose.
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: pip
-    directory: /scripts
-    schedule:
-      interval: weekly
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: pip
+  directory: /scripts
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
